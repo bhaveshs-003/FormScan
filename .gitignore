@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment variables
+.env
+.env.*
+*.env
+
+# Terraform
+terraform.tfvars
+terraform.tfvars.json
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# AI / agent tooling
+.agents
+.claude
+.claude copy
+docs
+
+# Test/debug snapshots (may contain pre-signed URLs or PII)
+*-snapshot.txt
+*.snapshot.txt
+
+# OS
+Thumbs.db

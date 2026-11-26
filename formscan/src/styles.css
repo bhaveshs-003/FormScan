@@ -2916,6 +2916,157 @@ select.input {
   margin-top: 10px;
 }
 
+/* ---------- Image-based respondent form ---------- */
+.public-main--wide {
+  max-width: 920px;
+  padding: 20px 8px 30px;
+}
+.pf-pages {
+  margin: 16px 0;
+  display: grid;
+  gap: 20px;
+}
+.pf-page-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pf-page-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+/* Respond stage: inherits page-stage but allows pointer events & text selection */
+.respond-stage {
+  user-select: text;
+  container-type: inline-size;
+}
+/* Respond overlay allows pointer & touch events on inputs */
+.respond-stage .overlay-layer {
+  touch-action: auto;
+  pointer-events: none; /* layer itself is pass-through */
+}
+.respond-stage .overlay-layer > * {
+  pointer-events: auto; /* only the actual inputs capture events */
+}
+/* Input overlaid on the form image — position is set via inline style */
+.respond-input {
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  outline: none;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+  resize: none;
+  padding: 2px 5px;
+  line-height: 1.25;
+  font-size: max(10px, 1.47cqi);
+  overflow: hidden;
+}
+.respond-input:hover {
+  background: rgba(79, 70, 229, 0.06);
+}
+.respond-input:focus {
+  background: rgba(79, 70, 229, 0.09);
+  box-shadow: inset 0 0 0 2px rgba(79, 70, 229, 0.55);
+  border-radius: 3px;
+}
+.respond-input[aria-invalid='true'] {
+  background: rgba(185, 28, 28, 0.07);
+  box-shadow: inset 0 0 0 2px rgba(185, 28, 28, 0.5);
+  border-radius: 3px;
+}
+/* Radio / checkbox option hit targets */
+.respond-opt {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  border-radius: 50%;
+}
+.respond-opt:hover {
+  background: rgba(79, 70, 229, 0.1);
+}
+.respond-radio-fill {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+}
+.respond-check-fill {
+  display: grid;
+  place-items: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+/* Compact signature pad for overlay */
+.respond-sig-wrap {
+  position: absolute;
+  overflow: hidden;
+}
+.overlay-sigpad {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 3px;
+  cursor: crosshair;
+}
+.overlay-sigpad.is-invalid {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+.overlay-sigpad-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.overlay-sigpad-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  pointer-events: none;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.overlay-sigpad-clear {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  padding: 0;
+  line-height: 1;
+}
+.overlay-sigpad-clear:hover {
+  background: #fff;
+  color: var(--danger);
+  border-color: var(--danger);
+}
 /* ---------- Responses ---------- */
 .bulk-bar {
   display: flex;
